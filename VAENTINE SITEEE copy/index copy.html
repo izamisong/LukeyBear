@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day Lukey!</title>
+<style>
+body {
+  background: linear-gradient(to bottom, #ffccd5, #ff6699);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}
+h1 { font-size: 2.5em; margin-top: 20px; }
+.sticker { width: 100px; margin: 10px; }
+.sticker-top { width: 120px; margin-top: 20px; }
+.hidden { display: none; }
+input { padding: 10px; font-size: 1em; border-radius: 5px; border: none; margin-top: 10px; }
+button { padding: 10px 20px; margin-top: 10px; border: none; border-radius: 5px; background-color: #ff3366; color: white; font-size: 1em; cursor: pointer; }
+.section { margin-top: 20px; font-size: 1.2em; }
+a { color: #fff; text-decoration: none; }
+.container { display: flex; justify-content: center; flex-wrap: wrap; }
+.side { position: absolute; top: 50%; transform: translateY(-50%); }
+.left { left: 10px; }
+.right { right: 10px; }
+</style>
+</head>
+<body>
+
+<!-- FIRST SCREEN -->
+<img src="images/bear1.png" class="sticker-top" alt="Bear Top">
+<h1>Happy Valentine’s Day Lukey bearrrr &lt;3</h1>
+<p>Enter the day we got together</p>
+<input type="text" id="dateInput" placeholder="MM/DD">
+<br>
+<button onclick="checkDate()">Enter</button>
+<p id="dateResponse"></p>
+
+<div class="container" id="bottomStickers">
+  <img src="images/cc1.png" class="sticker" alt="Bear">
+  <img src="images/cc2.png" class="sticker" alt="Bear">
+  <img src="images/cc3.png" class="sticker" alt="Bear">
+</div>
+
+<!-- WRONG ANSWER STICKERS -->
+<img src="images/angry1.png" class="sticker side left hidden" id="cat1">
+<img src="images/angry2.png" class="sticker side right hidden" id="cat2">
+
+<!-- CORRECT ANSWER SCREEN -->
+<div id="intro" class="hidden section">
+  <div class="container">
+    <img src="images/cat1.png" class="sticker" alt="Bear">
+    <img src="images/cat2.png" class="sticker" alt="Bear">
+    <img src="images/cat3.png" class="sticker" alt="Bear">
+  </div>
+  <p>awwww i love you 😣</p>
+  <div class="container">
+    <img src="images/h1.png" class="sticker" alt="Heart">
+    <img src="images/h2.png" class="sticker" alt="Heart">
+    <img src="images/h3.png" class="sticker" alt="Heart">
+  </div>
+  <button onclick="showMessage()">Click to continue</button>
+</div>
+
+<!-- MESSAGE -->
+<div id="message" class="hidden section">
+  <p>I love you so much Lukey bearr💕 this is our first Valentines together and i wanna make it special. Im too broke to give you a real gift rn baby im sorry :( but i hope you like this &lt;333</p>
+  <button onclick="showSections()">Click to continue</button>
+</div>
+
+<!-- FINAL SECTIONS -->
+<div id="sections" class="hidden section">
+  <h2>all for youuu baby 💖</h2>
+
+  <div>
+    <h3>💌 Letter</h3>
+    <img src="images/letter.png" class="sticker" alt="Letter Icon">
+    <p>Dear Luke💕,<br>
+Happy Valentine's Day My Loveeeee!!! (THIS IS GONNA BE SO CRINGE)<br>
+But even tho we're like 1M light years apart, I still feel like you're my closest best friend..or bf hehe🤭🤭..I love<br>
+Your chats, your normal jokes, your freaky jokes, your "I love you's" they always make my day better.<br>
+I never thought this would happen but here we are. And I AM WHERE I WANT TO BEEEE🤭🤭 I love you soooo much baby💕💕💕.<br>
+I love how we can talk abt anything, I love how we can talk for hours, I love how we can have 2 conversation at the same time, I love how you laugh with me even if its not even that funny HAHAHAHHA<br>
+ I love when we fall asleep on call especially when we talk before we sleep. And I love that we pray together sometimes. I LOVEEE YOU SOOO MUCHHH LUKEEE.<br>
+You make me feel so special and I hope I make you feel special too (2 meanings) I LOVE YOUUU SO MUCH BABYYY💕💕💕💕💕💕.
+ </p>
+  </div>
+
+  <div>
+    <h3>🎵 Song</h3>
+    <img src="images/music.png" class="sticker" alt="Music Icon">
+    <p>Listen here: <a href="YOUR_SONG_LINK" target="_blank">Click to hear the song</a></p>
+  </div>
+
+  <div>
+    <h3>🎧 Voice Note</h3>
+    <img src="images/mic.png" class="sticker" alt="Voice Icon">
+    <p>Listen here: <a href="YOUR_VOICE_NOTE_LINK" target="_blank">Click to hear me</a></p>
+  </div>
+</div>
+
+<script>
+function checkDate() {
+  const input = document.getElementById('dateInput').value.trim();
+  const correct = "02/04"; // <-- CHANGE THIS to your date
+  const cat1 = document.getElementById('cat1');
+  const cat2 = document.getElementById('cat2');
+  if(input === correct) {
+    document.getElementById('dateResponse').innerText = "";
+    cat1.classList.add('hidden');
+    cat2.classList.add('hidden');
+    document.getElementById('intro').classList.remove('hidden');
+  } else {
+    document.getElementById('dateResponse').innerText = "wow i see how it is 😒 try again";
+    cat1.classList.remove('hidden');
+    cat2.classList.remove('hidden');
+  }
+}
+
+function showMessage() {
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('message').classList.remove('hidden');
+}
+
+function showSections() {
+  document.getElementById('message').classList.add('hidden');
+  document.getElementById('sections').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
